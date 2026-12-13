@@ -1,3 +1,158 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f2"><title>Create account — Farm Fresh</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="account.css"></head>
-<body><div class="topline">Farm fresh goodness, delivered to your door <b>· Free delivery over ₹499</b></div><header class="site-header"><a class="brand" href="index.html"><span class="brandmark">❧</span>farm fresh</a><nav><a href="index.html">Home</a><a href="index.html#categories">Categories</a><a href="our-story.html">Our story</a><a href="contact.html">Contact</a></nav><div class="account-state"><a id="auth-link" href="login.html"><span id="auth-label">Log in / Sign up</span></a><button id="auth-logout" hidden>Log out</button></div></header>
-<main class="auth-wrap"><section class="auth-card"><div class="eyebrow">Join the table</div><h1>Create your account</h1><p class="intro">Sign up to save your details and place orders from Farm Fresh.</p><form id="signup-form"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required minlength="2" placeholder="Your name"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"><button class="primary auth-submit" type="submit">Create account →</button><p id="auth-message" class="form-message" aria-live="polite"></p></form><p class="switch">Already have an account? <a href="login.html">Log in</a></p><p class="fine">Your account details are stored securely through Firebase Authentication and Firestore.</p></section><aside class="auth-aside"><div class="aside-icon">🥬</div><h2>Fresh picks, made easy.</h2><p>Create an account to continue to checkout and keep your details ready for your next order.</p><a href="index.html#categories">Explore categories →</a></aside></main><footer><span>Freshness, delivered with care.</span><a href="index.html">Back to Farm Fresh →</a></footer><script type="module" src="auth-ui.js"></script><script type="module" src="auth-pages.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>Create account | Farm Fresh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #f8f8f2;
+      color: #202a21;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 400px);
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #e6e9df;
+      border-radius: 16px;
+      box-shadow: 0 12px 34px #24352212;
+    }
+
+    .brand {
+      color: #234f35;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    h1 {
+      margin: 24px 0 8px;
+      font-size: 25px;
+    }
+
+    p {
+      color: #748073;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dfe4d8;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid #9bb28f;
+    }
+
+    .submit {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 8px;
+      background: #234f35;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .message {
+      min-height: 20px;
+      color: #356a46;
+      font-size: 13px;
+    }
+
+    .message.error {
+      color: #ae3027;
+    }
+
+    .switch {
+      margin-top: 18px;
+      font-size: 13px;
+    }
+
+    .switch a {
+      color: #234f35;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="index.html">farm fresh</a>
+    <h1>Create your account</h1>
+    <p>Sign up with your email address and a password.</p>
+
+    <form id="signup-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          minlength="6"
+          required
+        >
+      </div>
+
+      <button class="submit" type="submit">Sign up</button>
+      <p
+        class="message"
+        id="auth-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </form>
+
+    <p class="switch">
+      Already registered? <a href="login.html">Log in</a>
+    </p>
+  </main>
+
+  <script type="module" src="./auth-pages.js"></script>
+</body>
+</html>
